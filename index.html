@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Godly-Clinton | Full-Stack Developer</title>
+<meta name="claude:search" content="Personal developer portfolio for Godly-Clinton, a front-end and back-end software developer. Visitors see an animated hero with floating code symbols, a skills showcase of languages and tools, sample projects and a contact section. Dark aurora look with moving backgrounds; resembles a typical developer portfolio site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Godly-Clinton: full-stack developer building fast, responsive web apps and APIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#080b1a; --ink2:#0e1330; --mist:#e9edff; --dim:#9aa3cf;
+  --teal:#2ee6c5; --violet:#7c5cff; --coral:#ff7a6b; --line:rgba(150,165,255,.18);
+  --card:rgba(18,24,58,.62);
+  box-sizing:border-box; color-scheme:dark;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#080b1a}}
+:root[data-theme="dark"]{--ink:#080b1a}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--ink);color:var(--mist);font-family:Manrope,system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.15;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--violet),var(--coral));z-index:60}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(70px);opacity:.55}
+.aurora i{position:absolute;border-radius:50%;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:46vw;height:46vw;left:5%;top:8%;background:var(--violet)}
+.aurora i:nth-child(2){width:38vw;height:38vw;right:4%;top:30%;background:var(--teal);animation-duration:28s;animation-delay:-6s;opacity:.7}
+.aurora i:nth-child(3){width:34vw;height:34vw;left:30%;bottom:2%;background:var(--coral);animation-duration:25s;animation-delay:-12s;opacity:.5}
+@keyframes drift{to{transform:translate(9vw,-7vh) scale(1.2)}}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:calc(14px + env(safe-area-inset-top,0px)) 22px 14px;display:flex;justify-content:space-between;align-items:center;background:rgba(8,11,26,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font-family:Unbounded;font-weight:700;font-size:15px}
+.brand b{color:var(--teal)}
+.links{display:flex;gap:6px}
+.links a{padding:8px 14px;border-radius:99px;font-size:14px;color:var(--dim);transition:.25s}
+.links a:hover{color:var(--mist)}
+.links a.on{background:rgba(124,92,255,.22);color:var(--mist);box-shadow:inset 0 0 0 1px rgba(124,92,255,.55)}
+main{position:relative;z-index:1}
+section{min-height:100vh;padding:110px 6vw 80px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.wrap{max-width:1080px;width:100%;margin:0 auto}
+.hero{min-height:100svh}
+.hello{color:var(--teal);font-weight:700;margin:0 0 14px;opacity:0;animation:up .8s .1s forwards}
+.hero h1{font-size:clamp(38px,8.2vw,92px);letter-spacing:-.02em;opacity:0;animation:up .9s .3s forwards}
+.hero h1 span{background:linear-gradient(95deg,var(--teal),var(--violet) 55%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(18px,3vw,28px);margin:22px 0 10px;min-height:1.6em;opacity:0;animation:up .9s .55s forwards}
+.role em{font-style:normal;color:var(--teal)}
+.caret{display:inline-block;width:2px;height:1em;background:var(--teal);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:560px;color:var(--dim);opacity:0;animation:up .9s .75s forwards}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;opacity:0;animation:up .9s .95s forwards}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.btn{padding:14px 26px;border-radius:99px;font-weight:700;transition:transform .25s,box-shadow .25s;display:inline-block}
+.btn.p{background:linear-gradient(95deg,var(--teal),var(--violet));color:#05081a}
+.btn.p:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(46,230,197,.3)}
+.btn.g{box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.g:hover{box-shadow:inset 0 0 0 1.5px var(--teal);transform:translateY(-3px)}
+.scrollcue{position:absolute;bottom:26px;left:50%;width:24px;height:40px;border:2px solid var(--dim);border-radius:14px;transform:translateX(-50%);opacity:.6}
+.scrollcue::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:var(--teal);animation:wheel 1.8s infinite}
+@keyframes wheel{60%{transform:translateY(14px);opacity:0}}
+h2{font-size:clamp(26px,4.4vw,46px);margin-bottom:14px}
+.sub{color:var(--dim);max-width:560px;margin:0 0 44px}
+#about{background:radial-gradient(ellipse at 85% 20%,rgba(124,92,255,.22),transparent 60%),linear-gradient(transparent,rgba(14,19,48,.55))}
+#skills{background:radial-gradient(ellipse at 10% 30%,rgba(46,230,197,.16),transparent 60%),linear-gradient(rgba(14,19,48,.55),rgba(10,14,36,.7))}
+#projects{background:radial-gradient(ellipse at 90% 70%,rgba(255,122,107,.16),transparent 60%),linear-gradient(rgba(10,14,36,.7),rgba(14,19,48,.55))}
+#contact{background:radial-gradient(ellipse at 50% 100%,rgba(124,92,255,.3),transparent 65%),linear-gradient(rgba(14,19,48,.55),var(--ink2))}
+section::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(150,165,255,.22) 1px,transparent 1.4px);background-size:34px 34px;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.wrap{position:relative}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;align-items:center}
+.about p{color:var(--dim);margin:0 0 16px;font-size:17px}
+.about p strong{color:var(--mist)}
+.stats{display:grid;gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px;backdrop-filter:blur(8px)}
+.stat b{display:block;font-family:Unbounded;font-size:32px;color:var(--teal)}
+.stat span{color:var(--dim);font-size:14px}
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:46px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;backdrop-filter:blur(8px);transition:transform .3s,border-color .3s}
+.group:hover{transform:translateY(-6px);border-color:var(--teal)}
+.group h3{font-size:17px;margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{padding:6px 13px;border-radius:99px;font-size:13px;background:rgba(124,92,255,.16);box-shadow:inset 0 0 0 1px rgba(124,92,255,.4)}
+.marquee{overflow:hidden;margin:0 -6vw;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:14px;width:max-content;padding:7px 0;animation:slide 38s linear infinite}
+.marquee.r .track{animation-direction:reverse;animation-duration:46s}
+.marquee:hover .track{animation-play-state:paused}
+.track span{font-family:Unbounded;font-size:clamp(18px,2.6vw,28px);padding:10px 22px;border:1px solid var(--line);border-radius:14px;color:var(--dim);white-space:nowrap}
+.track span:nth-child(3n){color:var(--teal)}.track span:nth-child(3n+1){color:var(--coral)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;backdrop-filter:blur(8px);transition:transform .35s,box-shadow .35s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.thumb{height:150px;position:relative;overflow:hidden}
+.thumb::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;filter:blur(2px);right:-20px;top:-30px;opacity:.85;animation:bob 7s ease-in-out infinite alternate}
+.t1{background:linear-gradient(135deg,#2a1d7a,#1b6b7a)}.t1::after{background:var(--teal)}
+.t2{background:linear-gradient(135deg,#6b1d5a,#2a1d7a)}.t2::after{background:var(--coral)}
+.t3{background:linear-gradient(135deg,#1b6b7a,#3a2a9a)}.t3::after{background:var(--violet)}
+@keyframes bob{to{transform:translate(-40px,36px) scale(1.25)}}
+.thumb code{position:absolute;left:18px;bottom:14px;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:rgba(233,237,255,.85)}
+.cb{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cb h3{font-size:17px}.cb p{margin:0;color:var(--dim);font-size:15px;flex:1}
+.cb .tags span{font-size:12px;padding:4px 10px}
+.contact{text-align:center}
+.contact h2{font-size:clamp(30px,6vw,64px)}
+.contact .sub{margin:0 auto 34px}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.social a{padding:10px 20px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);color:var(--dim);transition:.25s}
+.social a:hover{color:var(--mist);box-shadow:inset 0 0 0 1px var(--teal)}
+footer{position:relative;z-index:1;text-align:center;padding:26px;color:var(--dim);font-size:14px;background:var(--ink2);border-top:1px solid var(--line)}
+@media (max-width:860px){
+  .about{grid-template-columns:1fr}.groups,.proj{grid-template-columns:1fr}
+  .links a{padding:7px 10px;font-size:13px}.brand{display:none}nav{justify-content:center}
+  section{padding-top:96px}
+}
+@media (max-width:420px){.links a{padding:6px 8px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .hello,.hero h1,.role,.lead,.cta{opacity:1}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<nav>
+  <a class="brand" href="#home">Godly<b>-</b>Clinton</a>
+  <div class="links">
+    <a href="#home" class="on">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+<section id="home" class="hero"><div class="wrap">
+  <p class="hello">Hi, I'm</p>
+  <h1><span>Godly-Clinton</span><br>builds the web, end to end.</h1>
+  <p class="role">I'm a <em id="type"></em><span class="caret"></span></p>
+  <p class="lead">Front-end and back-end developer working across many languages. I turn ideas into fast, responsive products that are ready for real users.</p>
+  <div class="cta"><a class="btn p" href="#projects">See my work</a><a class="btn g" href="https://wa.me/237671731966?text=Hi%20Godly-Clinton%2C%20I%20saw%20your%20portfolio" rel="noopener">WhatsApp me</a></div>
+</div><div class="scrollcue" aria-hidden="true"></div></section>
+
+<section id="about"><div class="wrap about">
+  <div>
+    <h2>Code that looks good and runs well</h2>
+    <p>I'm <strong>Godly-Clinton</strong>, a full-stack developer. On the front end I build clean, responsive interfaces. On the back end I design APIs, databases and services that hold up under load.</p>
+    <p>I pick the right language for the job instead of forcing one tool everywhere, and I care about readable code, sensible structure and shipping on time.</p>
+    <p>Based in <strong>Yaoundé, Cameroon</strong> and open to remote work, freelance projects and team roles.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>Front + Back</b><span>Full-stack from UI to database</span></div>
+    <div class="stat"><b>10+</b><span>Languages and frameworks</span></div>
+    <div class="stat"><b>100%</b><span>Mobile-first, responsive builds</span></div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Languages and tools</h2>
+  <p class="sub">The stack I work with day to day, from interface to infrastructure.</p>
+  <div class="groups">
+    <div class="group"><h3>Front end</h3><div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Vue</span><span>Tailwind</span></div></div>
+    <div class="group"><h3>Back end</h3><div class="tags"><span>Node.js</span><span>Express</span><span>Python</span><span>Django</span><span>PHP</span><span>Java</span><span>REST APIs</span></div></div>
+    <div class="group"><h3>Data and deploy</h3><div class="tags"><span>PostgreSQL</span><span>MongoDB</span><span>Supabase</span><span>Docker</span><span>Git</span><span>GitHub</span><span>Vercel</span></div></div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="track" id="m1"></div></div>
+  <div class="marquee r" aria-hidden="true"><div class="track" id="m2"></div></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Selected projects</h2>
+  <p class="sub">A few examples of what I build. Each one is designed, coded and deployed end to end.</p>
+  <div class="proj">
+    <article class="card"><div class="thumb t1"><code>&lt;Dashboard /&gt;</code></div><div class="cb"><h3>Analytics Dashboard</h3><p>Real-time charts and filters backed by a REST API and a PostgreSQL database.</p><div class="tags"><span>React</span><span>Node.js</span><span>PostgreSQL</span></div></div></article>
+    <article class="card"><div class="thumb t2"><code>POST /api/orders</code></div><div class="cb"><h3>E-commerce Platform</h3><p>Product catalog, cart, secure checkout and an admin panel for managing orders.</p><div class="tags"><span>Next.js</span><span>Django</span><span>Stripe</span></div></div></article>
+    <article class="card"><div class="thumb t3"><code>await supabase.auth</code></div><div class="cb"><h3>Team Task Manager</h3><p>Shared boards with sign-in, live updates and a clean mobile experience.</p><div class="tags"><span>TypeScript</span><span>Supabase</span><span>Vercel</span></div></div></article>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+  <h2>Let's build something together</h2>
+  <p class="sub">Have a project, a role or an idea? Send a message and I'll reply as soon as I can.</p>
+  <div class="cta" style="justify-content:center;opacity:1;animation:none;margin-top:0"><a class="btn p" href="https://wa.me/237671731966?text=Hi%20Godly-Clinton%2C%20I%20saw%20your%20portfolio" rel="noopener">Chat on WhatsApp</a><a class="btn g" href="mailto:hello@example.com">Email me</a></div>
+  <div class="social"><a href="tel:+237671731966">+237 671 731 966</a><a href="https://github.com/" rel="noopener">GitHub</a><a href="https://linkedin.com/" rel="noopener">LinkedIn</a><a href="https://x.com/" rel="noopener">X</a></div>
+</div></section>
+</main>
+<footer>© <span id="yr"></span> Godly-Clinton. Designed and coded by me.</footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // rotating typewriter roles
+  var roles=['Full-Stack Developer','Front-End Engineer','Back-End Engineer','API Designer','Problem Solver'],ri=0,ci=0,del=false,el=document.getElementById('type');
+  (function tick(){
+    var w=roles[ri];
+    if(reduce){el.textContent=w;return}
+    el.textContent=w.slice(0,ci);
+    if(!del&&ci<w.length){ci++;setTimeout(tick,85)}
+    else if(!del){del=true;setTimeout(tick,1500)}
+    else if(ci>0){ci--;setTimeout(tick,40)}
+    else{del=false;ri=(ri+1)%roles.length;setTimeout(tick,300)}
+  })();
+
+  // skill marquees (content duplicated for seamless loop)
+  function fill(id,items){var h=items.concat(items).map(function(t){return '<span>'+t+'</span>'}).join('');document.getElementById(id).innerHTML=h}
+  fill('m1',['JavaScript','TypeScript','Python','PHP','Java','Node.js','SQL','HTML','CSS']);
+  fill('m2',['React','Next.js','Vue','Django','Express','Tailwind','Docker','Git','Supabase']);
+
+  // scroll progress + active nav
+  var bar=document.getElementById('progress'),links=[].slice.call(document.querySelectorAll('.links a'));
+  addEventListener('scroll',function(){
+    var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  },{passive:true});
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})
+  },{threshold:.5});
+  document.querySelectorAll('section').forEach(function(s){io.observe(s)});
+
+  // floating code-symbol field that reacts to the pointer
+  var cv=document.getElementById('fx'),cx=cv.getContext('2d'),W,H,P=[],mx=-999,my=-999;
+  var G=['{ }','</>','=>','[ ]','();','&&','//','0 1','#','$','::','++'];
+  var cols=['#2ee6c5','#7c5cff','#ff7a6b','#9aa3cf'];
+  function size(){var d=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*d;H=cv.height=innerHeight*d;cv.dataset.d=d;
+    var n=Math.round(Math.min(46,innerWidth/26));P=[];
+    for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35*d,vy:(Math.random()-.5)*.35*d,s:(12+Math.random()*16)*d,g:G[i%G.length],c:cols[i%cols.length],r:Math.random()*6.28,vr:(Math.random()-.5)*.006})}
+  size();addEventListener('resize',size);
+  addEventListener('pointermove',function(e){var d=+cv.dataset.d;mx=e.clientX*d;my=e.clientY*d},{passive:true});
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){
+      var p=P[i],dx=p.x-mx,dy=p.y-my,ds=dx*dx+dy*dy,R=170*cv.dataset.d;
+      if(ds<R*R){var f=(1-Math.sqrt(ds)/R)*1.6;p.vx+=dx/Math.sqrt(ds+1)*f*.06;p.vy+=dy/Math.sqrt(ds+1)*f*.06}
+      p.vx*=.995;p.vy*=.995;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      if(p.x<-60)p.x=W+60;if(p.x>W+60)p.x=-60;if(p.y<-60)p.y=H+60;if(p.y>H+60)p.y=-60;
+      for(var j=i+1;j<P.length;j++){var q=P[j],ax=p.x-q.x,ay=p.y-q.y,dd=ax*ax+ay*ay,L=150*cv.dataset.d;
+        if(dd<L*L){cx.strokeStyle='rgba(150,165,255,'+(.16*(1-Math.sqrt(dd)/L))+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=.55;cx.fillStyle=p.c;cx.font='600 '+p.s+'px ui-monospace,Menlo,monospace';cx.fillText(p.g,0,0);cx.restore();
+    }
+    if(!reduce)requestAnimationFrame(draw)
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
